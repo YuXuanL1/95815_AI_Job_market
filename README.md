@@ -4,9 +4,7 @@
 
 | Dataset | Source | Storage |
 |---|---|---|
-| AI Jobs Market 2025-2026 \| Salaries | Kaggle (alitaqishah), CSV | PostgreSQL |
 | Layoffs Dataset | Kaggle (swaptr), from Layoffs.fyi, CSV | PostgreSQL |
-| Adzuna job postings | Adzuna API, JSON | MongoDB |
 
 This repository currently contains the **Layoffs** pipeline (raw → clean).
 
