@@ -6,7 +6,13 @@
 |---|---|---|
 | Layoffs Dataset | Kaggle (swaptr), from Layoffs.fyi, CSV | PostgreSQL |
 
-This repository currently contains the **Layoffs** pipeline (raw → clean).
+This repository contains the **Layoffs** pipeline (raw → clean → serve). The other two pipelines live in
+[95815_AI_Job_Market_Salaries](https://github.com/tina1899/95815_AI_Job_Market_Salaries) and
+[95815_AI_Job_market_HackerNews](https://github.com/nivider777/95815_AI_Job_market_HackerNews).
+
+**Handover for the Question 3 join:** join Hacker News postings to `serve.layoff_companies_2025_26`
+on `company_key` and compare posting dates with `last_layoff_date`. The event-level table
+`clean.layoffs` repeats a company once per layoff, and its date column is `layoff_date`.
 
 ## Repository layout
 
@@ -15,6 +21,8 @@ sql/01_raw.sql                  create raw/clean schemas, load layoffs.csv into 
 sql/02_profile.sql              data-quality profile of raw.layoffs (read-only)
 sql/03_clean.sql                build clean.layoffs + clean.layoffs_rejected (one transaction)
 sql/04_verify_and_examples.sql  final counts + before/after examples
+sql/05_serve.sql               build serve.layoff_companies_2025_26 (one row per company with a
+                               2025-2026 layoff) + stage-group / industry summary views
 quality_log.md                  every quality issue and how it was handled
 query_outputs.txt               output of 04_verify_and_examples.sql
 pdf_section.md                  Milestone 2 report section (Layoffs)
@@ -41,12 +49,13 @@ docker run -d --name de-postgres -e POSTGRES_PASSWORD="$PGPASSWORD" -e POSTGRES_
 Run the scripts in order (each can be rerun):
 
 ```bash
-for f in 01_raw 02_profile 03_clean 04_verify_and_examples; do
+for f in 01_raw 02_profile 03_clean 04_verify_and_examples 05_serve; do
   docker exec -i de-postgres psql -U postgres -d ai_jobs -f /project/sql/$f.sql
 done
 ```
 
-Expected result: raw 4,675 = clean 4,673 + rejected 2.
+Expected result: raw 4,675 = clean 4,673 + rejected 2; serving table 569 companies from 740 clean
+records dated 2025-2026. Both checks raise an error and roll back if they fail.
 
 ## Secrets
 
