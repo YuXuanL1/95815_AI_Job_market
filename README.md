@@ -21,14 +21,16 @@ sql/01_raw.sql                  create raw/clean schemas, load layoffs.csv into 
 sql/02_profile.sql              data-quality profile of raw.layoffs (read-only)
 sql/03_clean.sql                build clean.layoffs + clean.layoffs_rejected (one transaction)
 sql/04_verify_and_examples.sql  final counts + before/after examples
-sql/05_serve.sql               build serve.layoff_companies_2025_26 (one row per company with a
-                               2025-2026 layoff) + stage-group / industry summary views
-analysis/layoffs_charts.py     charts from the serving views -> figures/*.png
-figures/                       layoffs_by_stage_2025_26.png, layoffs_by_industry_2025_26.png
+sql/05_serve.sql                build serve.layoff_companies_2025_26 (one row per company with a
+                                2025-2026 layoff) + stage-group / industry summary views
+sql/06_serve_examples.sql       serving-layer counts + examples (read-only) -> query_outputs_serve.txt
+analysis/layoffs_charts.py      charts from the serving views -> figures/*.png
+figures/                        layoffs_by_stage_2025_26.png, layoffs_by_industry_2025_26.png
 quality_log.md                  every quality issue and how it was handled
 query_outputs.txt               output of 04_verify_and_examples.sql
-pdf_section.md                  Milestone 2 report section (Layoffs)
-video_notes.md                  Milestone 2 video notes
+query_outputs_serve.txt         output of 06_serve_examples.sql
+pdf_section.md                  final report section (Layoffs), updated for Milestone 3
+video_notes.md                  final walkthrough video script for the Layoffs segment (scenes + commands)
 ```
 
 ## Get the data
@@ -51,7 +53,7 @@ docker run -d --name de-postgres -e POSTGRES_PASSWORD="$PGPASSWORD" -e POSTGRES_
 Run the scripts in order (each can be rerun):
 
 ```bash
-for f in 01_raw 02_profile 03_clean 04_verify_and_examples 05_serve; do
+for f in 01_raw 02_profile 03_clean 04_verify_and_examples 05_serve 06_serve_examples; do
   docker exec -i de-postgres psql -U postgres -d ai_jobs -f /project/sql/$f.sql
 done
 ```
