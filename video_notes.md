@@ -1,6 +1,6 @@
 # Final walkthrough video — Layoffs segment (script for James)
 
-**Length:** about 3.5 minutes (~520 words of narration at a normal pace).
+**Length:** about 3 minutes.
 **Covers:** the Layoffs data at every stage (raw → clean → serve), its quality issues, the scripts running, and the findings. It ends where your HN–Layoffs join segment starts.
 **Rubric:** C1 (data at each stage: structure, samples, quality issues) and C2 (working system: tables, query results, scripts running).
 
