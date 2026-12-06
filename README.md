@@ -23,6 +23,8 @@ sql/03_clean.sql                build clean.layoffs + clean.layoffs_rejected (on
 sql/04_verify_and_examples.sql  final counts + before/after examples
 sql/05_serve.sql               build serve.layoff_companies_2025_26 (one row per company with a
                                2025-2026 layoff) + stage-group / industry summary views
+analysis/layoffs_charts.py     charts from the serving views -> figures/*.png
+figures/                       layoffs_by_stage_2025_26.png, layoffs_by_industry_2025_26.png
 quality_log.md                  every quality issue and how it was handled
 query_outputs.txt               output of 04_verify_and_examples.sql
 pdf_section.md                  Milestone 2 report section (Layoffs)
@@ -52,6 +54,13 @@ Run the scripts in order (each can be rerun):
 for f in 01_raw 02_profile 03_clean 04_verify_and_examples 05_serve; do
   docker exec -i de-postgres psql -U postgres -d ai_jobs -f /project/sql/$f.sql
 done
+```
+
+Then draw the charts (reads the serving views from the same container):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python analysis/layoffs_charts.py
 ```
 
 Expected result: raw 4,675 = clean 4,673 + rejected 2; serving table 569 companies from 740 clean
