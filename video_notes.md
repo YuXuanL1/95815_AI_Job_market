@@ -101,35 +101,3 @@ Point at `NOTICE: Serving table: 569 companies from 740 clean layoff records (20
 
 > "The counts reconcile through the whole pipeline: 4,675 raw rows, 4,673 clean, 740 in our window, 569 companies — and the script fails if any in-window record is lost or counted twice. Spelling variants merge on a normalized company key, and we keep every spelling so matches can be checked. Building this table also exposed a new issue: two spellings of 'The Gist' reported on the same day, so we flag possible double counts at the company level."
 
-## Scene 6 — Findings (≈30 s)
-
-**Show:** run the chart script, then open the two images in `figures/`:
-```bash
-python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
-.venv/bin/python analysis/layoffs_charts.py
-open figures/layoffs_by_stage_2025_26.png figures/layoffs_by_industry_2025_26.png
-```
-(On Windows, open the PNGs from the file explorer instead of `open`.)
-
-> "The charts read straight from the serving views. Public companies are 29 percent of the companies with layoffs, but 82 percent of the employees laid off. Early-stage companies lay off few people, but about half of them shut down entirely. And layoffs are spread across industries — no industry has more than 11 percent of companies. Next, we join this company table with the Hacker News job postings."
-
-*(Your join segment continues from here.)*
-
----
-
-## Key numbers (all from executed queries; for checking the narration)
-
-| Metric | Value | Where |
-|---|---|---|
-| Raw rows / columns | 4,675 / 11 | S1, `01_raw` NOTICE |
-| Clean / rejected | 4,673 / 2 | S1, `03_clean` NOTICE |
-| 2025–2026 records / companies | 740 / 569 | S1, S2, `05_serve` NOTICE |
-| `total_laid_off` missing | 1,627 (34.8%) | V3 |
-| Location–country conflicts (flagged) | 31 | E7 |
-| Company spelling-variant groups | 23 (2 in the 2025–26 window) | E10, S4 |
-| Amazon events → serving rows | 14 → 1 | S3 |
-| Companies with possible same-day double counts | 5 | S5 |
-| Companies with no headcount in the window | 192 | S5 |
-| Public (Post-IPO): share of companies / of employees laid off | 29% / 82% | S6 |
-| Early stage: companies / shut down | 105 / 52 | S6 |
-| Largest industry share (Finance) | 11% (63 companies) | S6 |
